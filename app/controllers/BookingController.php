@@ -16,7 +16,7 @@ class BookingController extends Controller
     {
         $this->view('pages/book', [
             'title'       => 'Book Your Event',
-            'description' => 'Request your photography quote from Hatimuh — we reply within 24 hours.',
+            'description' => 'Book a photography or videography session with Hatrux Creative Studio — we reply within 24 hours.',
             'services'    => Site::services(),
             'packages'    => Site::packages(),
             'errors'      => Session::get('form_errors', []),
@@ -50,7 +50,7 @@ class BookingController extends Controller
             ->required('phone', 'Phone number')
             ->phone('phone')
             ->required('event_type', 'Event type')
-            ->in('event_type', ['Wedding', 'Birthday Party', 'Picnic / Getaway', 'Tour / Travel', 'Corporate Event', 'Anniversary', 'Other'], 'event type')
+            ->in('event_type', ['Portrait & Lifestyle', 'Wedding', 'Birthday Party', 'Corporate Event', 'Product & Brand Shoot', 'Event Videography', 'Social Media Reels', 'Anniversary', 'Other'], 'event type')
             ->date('event_date', 'event date')
             ->maxLength('message', 2000, 'Message');
 
