@@ -27,6 +27,8 @@ $socialLabels = ['instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' 
   </div>
 </section>
 
+<?php require dirname(__DIR__) . '/../partials/marquee.php'; ?>
+
 <!-- ===================== CONTACT CARDS ===================== -->
 <section class="relative -mt-10 z-10">
   <div class="container-x">

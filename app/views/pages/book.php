@@ -50,6 +50,8 @@ $eventTypes = [
   </div>
 </section>
 
+<?php require dirname(__DIR__) . '/../partials/marquee.php'; ?>
+
 <!-- ===================== BOOKING SECTION ===================== -->
 <section class="section relative">
   <div class="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-red-600/5 blur-3xl"></div>

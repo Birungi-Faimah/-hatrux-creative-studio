@@ -32,6 +32,8 @@ $categories = array_values(array_unique(array_filter(array_column($gallery, 'cat
   </div>
 </section>
 
+<?php require dirname(__DIR__) . '/../partials/marquee.php'; ?>
+
 <!-- ===================== FILTERS + GRID ===================== -->
 <section class="section relative">
   <div class="container-x">

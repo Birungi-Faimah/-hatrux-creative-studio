@@ -29,11 +29,9 @@ $packages = $packages ?? [];
   </div>
 </section>
 
+<?php require dirname(__DIR__) . '/../partials/marquee.php'; ?>
+
 <!-- ===================== PHOTOGRAPHY SERVICES ===================== -->
-<section class="section">
-  <div class="container-x">
-    <!-- Section header -->
-    <div class="reveal mb-14 flex items-center gap-5">
       <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-red-600 text-white shadow-glow">
         <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.6-2.4h4.8L16 6" stroke-linecap="round"/></svg>
       </span>

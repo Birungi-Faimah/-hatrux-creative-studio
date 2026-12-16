@@ -57,6 +57,8 @@ $offerServices = [
   </div>
 </section>
 
+<?php require dirname(__DIR__) . '/../partials/marquee.php'; ?>
+
 <!-- ===================== OUR STORY ===================== -->
 <section class="section relative">
   <div class="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
