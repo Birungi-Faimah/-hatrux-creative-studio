@@ -1,138 +1,290 @@
 <?php
 /**
  * Packages & pricing page.
- *
  * @var array $packages
  * @var array $faqs
  */
 $packages = $packages ?? [];
-$faqs     = $faqs ?? [];
-$hero = [
-    'eyebrow' => 'Packages & Pricing',
-    'heading' => 'Clear packages, no surprises',
-    'lead'    => 'Choose the coverage that fits your celebration. Every package includes styling guidance, professional editing, travel and a private online gallery.',
-    'image'   => 'assets/img/cta-veil.svg',
-];
+$faqs     = $faqs     ?? [];
 ?>
-<?php require dirname(__DIR__) . '/partials/page-hero.php'; ?>
 
-<!-- ===================== PACKAGE CARDS ===================== -->
-<section class="section relative">
-  <div class="container-x">
-    <div class="reveal mx-auto max-w-2xl text-center">
-      <span class="eyebrow eyebrow-center justify-center">What You Get</span>
-      <h2 class="mt-5 font-display text-4xl font-semibold text-plum-950 md:text-5xl">
-        Simple, honest <span class="italic text-gold-600">pricing</span>
-      </h2>
-      <p class="mt-5 text-base leading-relaxed text-plum-800/70">
-        Quoted in Tanzanian shillings. Travel, accommodation and equipment are always included —
-        there are no hidden extras at the end of the day.
-      </p>
-    </div>
-
-    <div class="mt-14 grid items-start gap-6 lg:grid-cols-3">
-      <?php foreach ($packages as $i => $package):
-          $featured = !empty($package['is_featured']);
-          $features = is_array($package['features'])
-              ? $package['features']
-              : (json_decode((string) $package['features'], true) ?: []);
-      ?>
-        <article class="reveal relative flex flex-col rounded-[2rem] border p-8 transition-all duration-500 <?= $featured
-            ? 'border-transparent bg-plum-950 text-white shadow-[0_30px_70px_-25px_rgba(42,23,53,0.7)] lg:-mt-6 lg:pb-10 lg:pt-12'
-            : 'border-plum-900/10 bg-white hover:border-gold-300/60 hover:shadow-soft' ?>"
-                style="transition-delay: <?= $i * 110 ?>ms">
-          <?php if ($featured): ?>
-            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-gold-200 to-gold-500 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-plum-950 shadow-lg">
-              Most chosen
-            </span>
-          <?php endif; ?>
-
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] <?= $featured ? 'text-gold-300' : 'text-gold-600' ?>"><?= e($package['subtitle']) ?></p>
-          <h3 class="mt-3 font-display text-3xl font-semibold <?= $featured ? 'text-white' : 'text-plum-950' ?>"><?= e($package['name']) ?></h3>
-
-          <div class="mt-5 flex items-end gap-2">
-            <span class="font-display text-5xl font-semibold <?= $featured ? 'text-gold-gradient' : 'text-plum-900' ?>"><?= e($package['price']) ?></span>
-            <span class="pb-2 text-xs <?= $featured ? 'text-white/50' : 'text-plum-900/45' ?>"><?= e($package['price_note']) ?></span>
-          </div>
-          <p class="mt-2 text-sm <?= $featured ? 'text-white/60' : 'text-plum-900/60' ?>"><?= e($package['duration']) ?></p>
-
-          <div class="divider-gold my-7"></div>
-
-          <ul class="flex-1 space-y-3.5">
-            <?php foreach ($features as $feature): ?>
-              <li class="flex items-start gap-3 text-sm <?= $featured ? 'text-white/80' : 'text-plum-900/80' ?>">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 <?= $featured ? 'text-gold-300' : 'text-gold-500' ?>" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                <span><?= e($feature) ?></span>
-              </li>
-            <?php endforeach; ?>
-          </ul>
-
-          <a href="<?= e(url('/book')) ?>" class="btn mt-8 w-full <?= $featured ? 'btn-gold' : 'btn-plum' ?>">
-            Choose <?= e($package['name']) ?>
-          </a>
-        </article>
+<!-- ===================== HERO ===================== -->
+<section class="relative overflow-hidden bg-navy-950 pt-36 pb-24 text-white">
+  <div class="pointer-events-none absolute -left-40 top-0 h-[36rem] w-[36rem] rounded-full bg-red-600/10 blur-3xl"></div>
+  <div class="pointer-events-none absolute right-0 bottom-0 h-80 w-80 rounded-full bg-navy-700/40 blur-3xl"></div>
+  <div class="container-x relative text-center">
+    <span class="eyebrow eyebrow-center eyebrow-light justify-center">Packages & Pricing</span>
+    <h1 class="mt-5 font-display text-4xl font-bold text-white md:text-6xl">
+      Simple, Honest <span class="text-gold-gradient">Pricing</span>
+    </h1>
+    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/65">
+      Professional photography and videography packages with transparent pricing in USD, KWD and UGX.
+      No hidden extras — what you see is what you pay.
+    </p>
+    <!-- Currency badges -->
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <?php foreach ([['$','USD','Dollars'],['KD','KWD','Kuwaiti Dinar'],['Shs','UGX','Ugandan Shillings']] as [$sym,$code,$name]): ?>
+        <span class="flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-2 text-sm font-semibold text-white/80">
+          <span class="grid h-6 w-6 place-items-center rounded-full bg-red-600 text-xs font-bold text-white"><?= e($sym) ?></span>
+          <?= e($code) ?> · <?= e($name) ?>
+        </span>
       <?php endforeach; ?>
     </div>
-
-    <p class="reveal mt-8 text-center text-sm text-plum-900/55">
-      Need something bespoke? <a href="<?= e(url('/contact')) ?>" class="font-semibold text-gold-600 underline decoration-gold-300 underline-offset-4">Request a custom quote</a>.
-    </p>
   </div>
 </section>
 
-<!-- ===================== WHAT'S ALWAYS INCLUDED ===================== -->
-<section class="section relative overflow-hidden bg-cream/60">
+<!-- ===================== PHOTOGRAPHY SERVICES ===================== -->
+<section class="section">
   <div class="container-x">
-    <div class="reveal mx-auto max-w-2xl text-center">
-      <span class="eyebrow eyebrow-center justify-center">Always Included</span>
-      <h2 class="mt-5 font-display text-4xl font-semibold text-plum-950 md:text-5xl">
-        The <span class="italic text-gold-600">Queen</span> treatment, in every package
-      </h2>
+    <div class="reveal mb-12 flex items-center gap-4">
+      <span class="grid h-12 w-12 place-items-center rounded-xl bg-red-600 text-white shrink-0">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 6l1.6-2.4h4.8L16 6" stroke-linecap="round"/></svg>
+      </span>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-red-600">Photography Services</p>
+        <h2 class="font-display text-3xl font-bold text-navy-950">Photography Packages</h2>
+      </div>
     </div>
 
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <!-- Portrait & Lifestyle -->
+    <div class="reveal mb-10">
+      <div class="mb-4 flex items-center gap-3">
+        <svg class="h-5 w-5 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <h3 class="font-display text-xl font-bold text-navy-950">Portrait &amp; Lifestyle Shoots</h3>
+        <span class="text-sm text-navy-900/50">— For individuals, couples, or small groups · studio or outdoor</span>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-soft">
+        <!-- Table header -->
+        <div class="grid grid-cols-4 bg-navy-950 px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white">
+          <div class="col-span-1">Package</div>
+          <div class="text-center">USD ($)</div>
+          <div class="text-center text-red-400">KWD (د.ك)</div>
+          <div class="text-center">UGX (Shs)</div>
+        </div>
+        <?php foreach ([
+          ['Basic Package',    '1 hour, 10 edited photos',                    '$40',      '12 KWD',  '151,000 UGX'],
+          ['Standard Package', '2 hours, 20 edited photos + 1 reel',          '$80',      '25 KWD',  '302,000 UGX'],
+          ['Premium Package',  '3 hours, 30 edited photos + 2 reels + video', '$160',     '49 KWD',  '604,000 UGX'],
+        ] as $i => [$name, $desc, $usd, $kwd, $ugx]): ?>
+          <div class="grid grid-cols-4 items-center border-t border-navy-900/08 px-6 py-4 transition hover:bg-cream/60 <?= $i === 1 ? 'bg-red-50/50' : '' ?>">
+            <div>
+              <p class="font-semibold text-navy-950 <?= $i === 1 ? 'text-red-700' : '' ?>"><?= e($name) ?><?= $i === 1 ? ' <span class="ml-2 rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white">Popular</span>' : '' ?></p>
+              <p class="text-xs text-navy-900/50"><?= e($desc) ?></p>
+            </div>
+            <div class="text-center font-bold text-navy-950"><?= e($usd) ?></div>
+            <div class="text-center font-bold text-red-600"><?= e($kwd) ?></div>
+            <div class="text-center font-semibold text-navy-900/70"><?= e($ugx) ?></div>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+
+    <!-- Event Photography -->
+    <div class="reveal mb-10">
+      <div class="mb-4 flex items-center gap-3">
+        <svg class="h-5 w-5 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <h3 class="font-display text-xl font-bold text-navy-950">Event Photography</h3>
+        <span class="text-sm text-navy-900/50">— Weddings, birthdays, parties, ceremonies</span>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-soft">
+        <div class="grid grid-cols-4 bg-navy-950 px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white">
+          <div class="col-span-1">Service</div>
+          <div class="text-center">USD ($)</div>
+          <div class="text-center text-red-400">KWD (د.ك)</div>
+          <div class="text-center">UGX (Shs)</div>
+        </div>
+        <?php foreach ([
+          ['Half Day Coverage', 'Up to 4 hours',  '$160',      '49 KWD',  '604,000 UGX',   false],
+          ['Full Day Coverage', 'Up to 8 hours',  '$320',      '99 KWD',  '1,208,000 UGX', true],
+          ['Add-on: Photo Album', '',              '$80',       '25 KWD',  '302,000 UGX',   false],
+          ['Add-on: Instant Edits', '',            '$40',       '12 KWD',  '151,000 UGX',   false],
+        ] as $i => [$name, $desc, $usd, $kwd, $ugx, $featured]): ?>
+          <div class="grid grid-cols-4 items-center border-t border-navy-900/08 px-6 py-4 transition hover:bg-cream/60 <?= $featured ? 'bg-red-50/50' : '' ?>">
+            <div>
+              <p class="font-semibold text-navy-950 <?= $featured ? 'text-red-700' : '' ?>"><?= e($name) ?></p>
+              <?php if ($desc): ?><p class="text-xs text-navy-900/50"><?= e($desc) ?></p><?php endif; ?>
+            </div>
+            <div class="text-center font-bold text-navy-950"><?= e($usd) ?></div>
+            <div class="text-center font-bold text-red-600"><?= e($kwd) ?></div>
+            <div class="text-center font-semibold text-navy-900/70"><?= e($ugx) ?></div>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+
+    <!-- Product & Brand -->
+    <div class="reveal">
+      <div class="mb-4 flex items-center gap-3">
+        <svg class="h-5 w-5 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <h3 class="font-display text-xl font-bold text-navy-950">Product &amp; Brand Photography</h3>
+        <span class="text-sm text-navy-900/50">— For businesses, online stores, content creators</span>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-soft">
+        <div class="grid grid-cols-4 bg-navy-950 px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white">
+          <div class="col-span-1">Service</div>
+          <div class="text-center">USD ($)</div>
+          <div class="text-center text-red-400">KWD (د.ك)</div>
+          <div class="text-center">UGX (Shs)</div>
+        </div>
+        <?php foreach ([
+          ['Mini Brand Shoot',          '5 products, 15 photos',  '$80',       '25 KWD',  '302,000 UGX',   false],
+          ['Standard Brand Shoot',      '10 products, 30 photos', '$160',      '49 KWD',  '604,000 UGX',   true],
+          ['On-location Creative Shoot','Starts from',            'From $320', '99 KWD',  '1,208,000 UGX', false],
+        ] as $i => [$name, $desc, $usd, $kwd, $ugx, $featured]): ?>
+          <div class="grid grid-cols-4 items-center border-t border-navy-900/08 px-6 py-4 transition hover:bg-cream/60 <?= $featured ? 'bg-red-50/50' : '' ?>">
+            <div>
+              <p class="font-semibold text-navy-950 <?= $featured ? 'text-red-700' : '' ?>"><?= e($name) ?></p>
+              <p class="text-xs text-navy-900/50"><?= e($desc) ?></p>
+            </div>
+            <div class="text-center font-bold text-navy-950"><?= e($usd) ?></div>
+            <div class="text-center font-bold text-red-600"><?= e($kwd) ?></div>
+            <div class="text-center font-semibold text-navy-900/70"><?= e($ugx) ?></div>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VIDEOGRAPHY SERVICES ===================== -->
+<section class="section bg-cream/60">
+  <div class="container-x">
+    <div class="reveal mb-12 flex items-center gap-4">
+      <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy-950 text-white shrink-0">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="15" height="13" rx="2"/><path d="m17 9 5-3v12l-5-3"/></svg>
+      </span>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-red-600">Videography Services</p>
+        <h2 class="font-display text-3xl font-bold text-navy-950">Videography Packages</h2>
+      </div>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-2">
+      <!-- Event Videography -->
+      <div class="reveal">
+        <div class="mb-4 flex items-center gap-3">
+          <svg class="h-5 w-5 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="15" height="13" rx="2"/><path d="m17 9 5-3v12l-5-3"/></svg>
+          <h3 class="font-display text-xl font-bold text-navy-950">Event Videography</h3>
+        </div>
+        <p class="mb-4 text-sm text-navy-900/55">Weddings, birthdays, ceremonies · Includes highlight video + full event coverage</p>
+        <div class="overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-soft">
+          <div class="grid grid-cols-4 bg-navy-950 px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white">
+            <div>Service</div>
+            <div class="text-center">USD</div>
+            <div class="text-center text-red-400">KWD</div>
+            <div class="text-center">UGX</div>
+          </div>
+          <?php foreach ([
+            ['Half Day (4hrs)', '$350',  '108 KWD', '1,321,000 UGX', false],
+            ['Full Day (8hrs)', '$700',  '216 KWD', '2,542,000 UGX', true],
+          ] as [$name, $usd, $kwd, $ugx, $featured]): ?>
+            <div class="grid grid-cols-4 items-center border-t border-navy-900/08 px-5 py-4 transition hover:bg-cream/60 <?= $featured ? 'bg-red-50/50' : '' ?>">
+              <p class="font-semibold text-navy-950 <?= $featured ? 'text-red-700' : '' ?>"><?= e($name) ?></p>
+              <div class="text-center font-bold text-navy-950"><?= e($usd) ?></div>
+              <div class="text-center font-bold text-red-600"><?= e($kwd) ?></div>
+              <div class="text-center text-sm font-semibold text-navy-900/70"><?= e($ugx) ?></div>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      </div>
+
+      <!-- Social Media Reels -->
+      <div class="reveal">
+        <div class="mb-4 flex items-center gap-3">
+          <svg class="h-5 w-5 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="m10 8 6 4-6 4V8z"/></svg>
+          <h3 class="font-display text-xl font-bold text-navy-950">Social Media Reels &amp; Short Form</h3>
+        </div>
+        <p class="mb-4 text-sm text-navy-900/55">Instagram Reels, TikTok, YouTube Shorts</p>
+        <div class="overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-soft">
+          <div class="grid grid-cols-4 bg-navy-950 px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white">
+            <div>Service</div>
+            <div class="text-center">USD</div>
+            <div class="text-center text-red-400">KWD</div>
+            <div class="text-center">UGX</div>
+          </div>
+          <?php foreach ([
+            ['1 Reel',          '$80',   '25 KWD',  '302,000 UGX',   false],
+            ['3 Reels Package', '$200',  '62 KWD',  '755,000 UGX',   true],
+            ['Monthly Bundle',  '$500',  '154 KWD', '1,887,000 UGX', false],
+          ] as [$name, $usd, $kwd, $ugx, $featured]): ?>
+            <div class="grid grid-cols-4 items-center border-t border-navy-900/08 px-5 py-4 transition hover:bg-cream/60 <?= $featured ? 'bg-red-50/50' : '' ?>">
+              <div>
+                <p class="font-semibold text-navy-950 <?= $featured ? 'text-red-700' : '' ?>"><?= e($name) ?></p>
+                <?php if ($name === 'Monthly Bundle'): ?>
+                  <p class="text-xs text-navy-900/50">9 reels + 20 branded photos</p>
+                <?php endif; ?>
+              </div>
+              <div class="text-center font-bold text-navy-950"><?= e($usd) ?></div>
+              <div class="text-center font-bold text-red-600"><?= e($kwd) ?></div>
+              <div class="text-center text-sm font-semibold text-navy-900/70"><?= e($ugx) ?></div>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY CHOOSE US ===================== -->
+<section class="section">
+  <div class="container-x">
+    <div class="reveal mx-auto max-w-2xl text-center mb-12">
+      <span class="eyebrow eyebrow-center justify-center">Always Included</span>
+      <h2 class="mt-4 font-display text-4xl font-bold text-navy-950">
+        What You Always <span class="text-red-600">Get</span>
+      </h2>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       <?php foreach ([
-          ['title' => 'Styling guide', 'body' => 'A personalised colour palette, outfit notes and shot list matched to your event and venue.', 'icon' => '<path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12l9 4.5L21 12"/><path d="M3 16.5 12 21l9-4.5"/>'],
-          ['title' => 'Travel covered', 'body' => 'Zanzibar, Arusha, Moshi, Tanga — travel and accommodation are part of every quote.', 'icon' => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/>'],
-          ['title' => 'Pro editing', 'body' => 'Colour-graded and retouched to a consistent, magazine-ready standard.', 'icon' => '<path d="m3 16 5-5 4 4 8-8"/><path d="M14 7h6v6"/>'],
-          ['title' => 'Private gallery', 'body' => 'An online gallery with full-resolution files, delivered on the date we promised.', 'icon' => '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/>'],
-      ] as $i => $item): ?>
-        <article class="card card-hover reveal p-7" style="transition-delay: <?= $i * 90 ?>ms">
-          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-plum-950 text-gold-300 shadow-lg">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><?= $item['icon'] ?></svg>
+        ['Professional Quality', 'High-end equipment and creative excellence on every shoot.',         '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>'],
+        ['On Time Delivery',     'We respect your time and always deliver on schedule.',               '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'],
+        ['Customer Focused',     'Tailored solutions designed around your vision and goals.',          '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'],
+        ['100% Satisfaction',    'Your satisfaction is our priority — guaranteed on every project.',   '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'],
+      ] as $i => [$title, $desc, $icon]): ?>
+        <article class="card card-hover reveal group p-7 text-center" style="transition-delay: <?= $i * 90 ?>ms">
+          <span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-red-600 text-white shadow-glow transition group-hover:scale-110">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><?= $icon ?></svg>
           </span>
-          <h3 class="mt-5 font-display text-xl font-semibold text-plum-950"><?= e($item['title']) ?></h3>
-          <p class="mt-3 text-sm leading-relaxed text-plum-900/70"><?= e($item['body']) ?></p>
+          <h3 class="mt-5 font-display text-lg font-bold text-navy-950"><?= e($title) ?></h3>
+          <p class="mt-2 text-sm leading-relaxed text-navy-900/65"><?= e($desc) ?></p>
         </article>
       <?php endforeach; ?>
+    </div>
+
+    <!-- Note -->
+    <div class="reveal mt-8 rounded-2xl border border-red-200 bg-red-50 p-5">
+      <p class="text-sm text-red-800">
+        <strong>Note:</strong> Prices may vary depending on location, project requirements, transport, equipment and editing complexity.
+        <a href="<?= e(url('/contact')) ?>" class="ml-2 font-bold underline underline-offset-4 hover:text-red-600">Request a custom quote →</a>
+      </p>
     </div>
   </div>
 </section>
 
 <!-- ===================== FAQ ===================== -->
-<section class="section">
+<section class="section bg-cream/60">
   <div class="container-x grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
     <div class="reveal lg:sticky lg:top-28 lg:self-start">
       <span class="eyebrow">FAQ</span>
-      <h2 class="mt-5 font-display text-4xl font-semibold text-plum-950 md:text-5xl">
-        Questions, <span class="italic text-gold-600">answered</span>
+      <h2 class="mt-4 font-display text-4xl font-bold text-navy-950 md:text-5xl">
+        Questions, <span class="text-red-600">Answered</span>
       </h2>
-      <p class="mt-5 text-base leading-relaxed text-plum-800/70">
-        Still unsure about something? Message us and a real human will reply — usually within a few hours.
+      <p class="mt-4 text-base leading-relaxed text-navy-900/65">
+        Still unsure? Message us and a real person will reply — usually within a few hours.
       </p>
-      <a href="<?= e(url('/contact')) ?>" class="btn btn-plum mt-7">Ask Us Directly</a>
+      <a href="<?= e(url('/contact')) ?>" class="btn btn-navy mt-7">Ask Us Directly</a>
     </div>
 
-    <div class="reveal divide-y divide-plum-900/10 border-y border-plum-900/10">
+    <div class="reveal divide-y divide-navy-900/10 border-y border-navy-900/10">
       <?php foreach ($faqs as $faq): ?>
         <details class="group py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left font-display text-xl font-semibold text-plum-950 transition hover:text-gold-600 [&::-webkit-details-marker]:hidden">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-left font-display text-xl font-bold text-navy-950 transition hover:text-red-600 [&::-webkit-details-marker]:hidden">
             <span><?= e($faq['question']) ?></span>
-            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-plum-900/15 transition group-open:rotate-45 group-open:border-gold-400 group-open:bg-gold-400 group-open:text-plum-950">
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-navy-900/15 transition group-open:rotate-45 group-open:border-red-500 group-open:bg-red-600 group-open:text-white">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             </span>
           </summary>
-          <div class="mt-3 pr-10 text-sm leading-[1.85] text-plum-900/70"><?= e($faq['answer']) ?></div>
+          <div class="mt-3 pr-10 text-sm leading-[1.85] text-navy-900/70"><?= e($faq['answer']) ?></div>
         </details>
       <?php endforeach; ?>
     </div>
@@ -140,15 +292,19 @@ $hero = [
 </section>
 
 <!-- ===================== CTA ===================== -->
-<section class="relative overflow-hidden bg-plum-950 py-20 text-white">
-  <div class="pointer-events-none absolute -right-32 top-0 h-80 w-80 rounded-full bg-gold-500/15 blur-3xl"></div>
+<section class="relative overflow-hidden bg-navy-950 py-24 text-white">
+  <div class="pointer-events-none absolute -right-32 top-0 h-80 w-80 rounded-full bg-red-600/15 blur-3xl"></div>
+  <div class="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-navy-700/40 blur-3xl"></div>
   <div class="container-x relative text-center">
-    <h2 class="mx-auto max-w-2xl font-display text-4xl font-semibold md:text-5xl">
-      Ready to secure your <span class="italic text-gold-gradient">date</span>?
+    <span class="eyebrow eyebrow-center eyebrow-light justify-center">Get Started</span>
+    <h2 class="mx-auto mt-5 max-w-2xl font-display text-4xl font-bold md:text-5xl">
+      Ready to Book Your <span class="text-gold-gradient">Session?</span>
     </h2>
-    <p class="mx-auto mt-5 max-w-xl text-white/70">Send us your details and we will reply within 24 hours with availability and a tailored quote.</p>
+    <p class="mx-auto mt-5 max-w-xl text-white/65">
+      Send us your details and we will reply within 24 hours with availability and a tailored quote.
+    </p>
     <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-      <a href="<?= e(url('/book')) ?>" class="btn btn-gold">Book Your Event</a>
+      <a href="<?= e(url('/book')) ?>" class="btn btn-red">Book Now</a>
       <a href="<?= e(url('/contact')) ?>" class="btn btn-ghost">Talk to Us</a>
     </div>
   </div>
