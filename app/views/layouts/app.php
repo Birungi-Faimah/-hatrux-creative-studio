@@ -64,6 +64,7 @@ $canonical   = $canonical ?? url(ltrim(parse_url($_SERVER['REQUEST_URI'] ?? '/',
   <?php require dirname(__DIR__) . '/partials/navbar.php'; ?>
 
   <main id="main">
+    <?php require dirname(__DIR__) . '/partials/marquee.php'; ?>
     <?= $content ?>
   </main>
 

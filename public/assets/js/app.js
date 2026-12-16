@@ -130,10 +130,10 @@
         const value = btn.dataset.filter;
         buttons.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle('bg-plum-950', active);
+          b.classList.toggle('bg-navy-950', active);
           b.classList.toggle('text-white', active);
-          b.classList.toggle('border-plum-900/15', !active);
-          b.classList.toggle('text-plum-900/70', !active);
+          b.classList.toggle('border-navy-900/15', !active);
+          b.classList.toggle('text-navy-900/70', !active);
         });
 
         items.forEach((item) => {
@@ -162,7 +162,7 @@
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
-        dot.className = 'h-2 rounded-full transition-all duration-300 bg-white/25 w-6';
+        dot.className = 'h-2 rounded-full transition-all duration-300 bg-white/25 w-2';
         dot.addEventListener('click', () => {
           slides[i].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'start' });
         });
@@ -175,7 +175,7 @@
       const active = Math.round(track.scrollLeft / (track.clientWidth || 1));
       $$('button', dotsWrap).forEach((dot, i) => {
         const on = i === active;
-        dot.classList.toggle('bg-gold-400', on);
+        dot.classList.toggle('bg-red-500', on);
         dot.classList.toggle('w-6', on);
         dot.classList.toggle('bg-white/25', !on);
         dot.classList.toggle('w-2', !on);
