@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="0 0 700 700" role="img" aria-label="Hatimuh team">
+  <defs>
+    <filter id="b32" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="78"/>
+    </filter>
+    <linearGradient id="g32" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a0b23"/>
+      <stop offset="55%" stop-color="#3d224c"/>
+      <stop offset="100%" stop-color="#2a1735"/>
+    </linearGradient>
+    <radialGradient id="v32" cx="50%" cy="40%" r="75%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.55"/>
+    </radialGradient>
+  </defs>
+  <rect width="700" height="700" fill="url(#g32)"/>
+  <ellipse cx="321" cy="3" rx="214" ry="105" fill="#f4df96" opacity="0.40" filter="url(#b32)"/>
+  <ellipse cx="303" cy="469" rx="286" ry="268" fill="#f4df96" opacity="0.25" filter="url(#b32)"/>
+  <ellipse cx="589" cy="696" rx="262" ry="242" fill="#2a1735" opacity="0.71" filter="url(#b32)"/>
+  <ellipse cx="13" cy="217" rx="213" ry="97" fill="#2a1735" opacity="0.44" filter="url(#b32)"/>
+  <ellipse cx="209" cy="664" rx="209" ry="114" fill="#2a1735" opacity="0.60" filter="url(#b32)"/>
+  <ellipse cx="9" cy="172" rx="110" ry="152" fill="#f4df96" opacity="0.38" filter="url(#b32)"/>
+  <ellipse cx="348" cy="373" rx="195" ry="282" fill="#f4df96" opacity="0.43" filter="url(#b32)"/>
+  <circle cx="57" cy="101" r="141" fill="none" stroke="#edc95c" stroke-width="1" opacity="0.18"/>
+  <circle cx="79" cy="230" r="130" fill="none" stroke="#edc95c" stroke-width="1" opacity="0.18"/>
+  <circle cx="219" cy="572" r="218" fill="none" stroke="#f4df96" stroke-width="1" opacity="0.18"/>
+  <rect width="700" height="700" fill="url(#v32)"/>
+</svg>

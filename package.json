@@ -1,0 +1,20 @@
+{
+  "name": "hatimuh",
+  "version": "1.0.0",
+  "description": "Hatimuh — premium event photography studio website",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i src/styles.css -o public/assets/css/app.css --minify",
+    "dev": "tailwindcss -i src/styles.css -o public/assets/css/app.css --watch",
+    "serve": "php -S localhost:8000 -t public scripts/server.php",
+    "db:setup": "php scripts/setup-db.php",
+    "db:seed": "php scripts/setup-db.php",
+    "db:password": "php scripts/make-password.php",
+    "test": "echo \"No tests configured yet\" && exit 0"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}

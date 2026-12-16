@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Our story">
+  <defs>
+    <filter id="b51" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="100"/>
+    </filter>
+    <linearGradient id="g51" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a0b23"/>
+      <stop offset="55%" stop-color="#3d224c"/>
+      <stop offset="100%" stop-color="#2a1735"/>
+    </linearGradient>
+    <radialGradient id="v51" cx="50%" cy="40%" r="75%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.55"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#g51)"/>
+  <ellipse cx="409" cy="107" rx="398" ry="129" fill="#edc95c" opacity="0.43" filter="url(#b51)"/>
+  <ellipse cx="976" cy="839" rx="367" ry="368" fill="#edc95c" opacity="0.70" filter="url(#b51)"/>
+  <ellipse cx="1132" cy="263" rx="372" ry="154" fill="#f4df96" opacity="0.36" filter="url(#b51)"/>
+  <ellipse cx="76" cy="478" rx="175" ry="118" fill="#f4df96" opacity="0.57" filter="url(#b51)"/>
+  <ellipse cx="610" cy="885" rx="254" ry="349" fill="#3d224c" opacity="0.50" filter="url(#b51)"/>
+  <ellipse cx="732" cy="884" rx="369" ry="128" fill="#3d224c" opacity="0.31" filter="url(#b51)"/>
+  <ellipse cx="844" cy="775" rx="282" ry="354" fill="#532f67" opacity="0.67" filter="url(#b51)"/>
+  <circle cx="144" cy="857" r="421" fill="none" stroke="#f4df96" stroke-width="1" opacity="0.18"/>
+  <circle cx="743" cy="899" r="196" fill="none" stroke="#f4df96" stroke-width="1" opacity="0.18"/>
+  <circle cx="640" cy="805" r="223" fill="none" stroke="#b47a25" stroke-width="1" opacity="0.18"/>
+  <rect width="1200" height="900" fill="url(#v51)"/>
+</svg>

@@ -1,0 +1,23 @@
+# Hatimuh — front controller rewrite
+# Every request that is not a real file or directory goes to index.php.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    <IfModule mod_alias.c>
+        RedirectMatch 302 ^/(.*)$ /index.php/$1
+    </IfModule>
+</IfModule>
+
+# Never serve the application source code.
+<FilesMatch "\.(sql|log|md|ini|env|json|lock)$">
+    Require all denied
+</FilesMatch>
+
+DirectoryIndex index.php index.html
