@@ -6,7 +6,7 @@
  * @var string|null $ogImage
  */
 $title       = $title ?? config('app.name');
-$description = $description ?? 'Hatimuh is a premium event photography studio covering weddings, birthday parties, picnics and tours. We make you look like a queen and your party unforgettable.';
+$description = $description ?? 'Hatrux Creative Studio — professional photography and videography in Kampala, Uganda. Capturing Vision. Building Brands. Creating Impact.';
 $ogImage     = $ogImage ?? asset('img/og-image.svg');
 $canonical   = $canonical ?? url(ltrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?? '/', '/'));
 ?>
@@ -17,7 +17,7 @@ $canonical   = $canonical ?? url(ltrim(parse_url($_SERVER['REQUEST_URI'] ?? '/',
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title><?= e($title) ?> · <?= e(config('app.name')) ?></title>
   <meta name="description" content="<?= e($description) ?>">
-  <meta name="theme-color" content="#1a0b23">
+  <meta name="theme-color" content="#0a1628">
   <link rel="canonical" href="<?= e($canonical) ?>">
 
   <meta property="og:type" content="website">
@@ -37,7 +37,7 @@ $canonical   = $canonical ?? url(ltrim(parse_url($_SERVER['REQUEST_URI'] ?? '/',
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="<?= e(asset('img/hero-poster.svg')) ?>">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
   <script type="application/ld+json">
