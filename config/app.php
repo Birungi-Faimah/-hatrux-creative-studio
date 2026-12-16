@@ -4,25 +4,25 @@
  */
 
 return [
-    'name'     => 'Hatimuh',
-    'tagline'  => 'Where you look like a queen, and your party becomes unforgettable.',
-    'url'      => rtrim(getenv('APP_URL') ?: 'http://localhost/hatimuh', '/'),
+    'name'     => 'Hatrux Creative Studio',
+    'tagline'  => 'Capturing Vision. Building Brands. Creating Impact.',
+    'url'      => rtrim(getenv('APP_URL') ?: 'http://localhost:8000', '/'),
     'env'      => getenv('APP_ENV') ?: 'production',
     'debug'    => filter_var(getenv('APP_DEBUG') ?: 'false', FILTER_VALIDATE_BOOLEAN),
 
     'contact'  => [
-        'phone'   => '+255 000 000 000',
-        'email'   => 'hello@hatimuh.co.tz',
-        'address' => 'Dar es Salaam, Tanzania',
-        'whatsapp'=> '255000000000',
+        'phone'   => '+965 41131988',
+        'email'   => 'hatruxstudio@gmail.com',
+        'address' => 'Kampala, Uganda',
+        'whatsapp'=> '96541131988',
         'hours'   => 'Mon – Sat · 08:00 – 20:00',
     ],
 
     'social'   => [
-        'instagram' => 'https://instagram.com/hatimuh',
-        'facebook'  => 'https://facebook.com/hatimuh',
-        'tiktok'    => 'https://tiktok.com/@hatimuh',
-        'youtube'   => 'https://youtube.com/@hatimuh',
+        'instagram' => 'https://instagram.com/hatrux.studio',
+        'facebook'  => 'https://facebook.com/hatrux.studio',
+        'tiktok'    => 'https://tiktok.com/@hatrux.studio',
+        'youtube'   => 'https://youtube.com/@hatrux.studio',
     ],
 
     'paths'    => [
