@@ -17,7 +17,7 @@ class PageController extends Controller
     {
         $this->view('pages/services', [
             'title'       => 'Event Photography Services',
-            'description' => 'Wedding, corporate event, birthday party, picnic and tour photography across Tanzania by Hatimuh.',
+            'description' => 'Professional photography and videography services by Hatrux Creative Studio — portrait, events, brand and video.',
             'services'    => Site::services(),
             'packages'    => Site::packages(),
         ]);
@@ -27,7 +27,7 @@ class PageController extends Controller
     {
         $this->view('pages/gallery', [
             'title'       => 'Gallery',
-            'description' => 'A look at events photographed by Hatimuh — weddings, birthdays, picnics and tours.',
+            'description' => 'Our portfolio — portraits, events, brand shoots and videography by Hatrux Creative Studio, Kampala.',
             'gallery'     => Site::gallery(),
         ]);
     }
@@ -36,7 +36,7 @@ class PageController extends Controller
     {
         $this->view('pages/packages', [
             'title'       => 'Packages & Pricing',
-            'description' => 'Transparent photography packages for every celebration, with travel included.',
+            'description' => 'Photography and videography packages with transparent pricing in USD, KWD and UGX.',
             'packages'    => Site::packages(),
             'faqs'        => Site::faqs(),
         ]);
@@ -45,8 +45,8 @@ class PageController extends Controller
     public function about(): void
     {
         $this->view('pages/about', [
-            'title'       => 'About Hatimuh',
-            'description' => 'The mission, vision and goals behind Hatimuh — a premium event photography studio.',
+            'title'       => 'About Hatrux Creative Studio',
+            'description' => 'The mission, vision and goals behind Hatrux Creative Studio — capturing vision, building brands, creating impact.',
             'values'      => Site::values(),
             'stats'       => Site::stats(),
             'testimonials'=> Site::testimonials(),
@@ -57,7 +57,7 @@ class PageController extends Controller
     {
         $this->view('pages/contact', [
             'title'       => 'Contact Us',
-            'description' => 'Get in touch with Hatimuh photography — bookings, quotes and questions.',
+            'description' => 'Contact Hatrux Creative Studio — bookings, quotes and questions. We reply within 24 hours.',
             'contact'     => config('app.contact'),
             'social'      => config('app.social'),
         ]);
@@ -147,11 +147,11 @@ class PageController extends Controller
         if ($status === 419 || $status === 422) {
             // Re-render the originating form with errors.
             $this->view('pages/contact', [
-                'title'    => 'Contact Us',
-                'contact'  => config('app.contact'),
-                'social'   => config('app.social'),
-                'errors'   => $errors,
-                'status'   => $status,
+                'title'   => 'Contact Us',
+                'contact' => config('app.contact'),
+                'social'  => config('app.social'),
+                'errors'  => $errors,
+                'status'  => $status,
             ]);
             exit;
         }
