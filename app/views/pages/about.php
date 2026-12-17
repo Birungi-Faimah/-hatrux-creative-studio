@@ -57,7 +57,7 @@ $offerServices = [
   </div>
 </section>
 
-<?php require dirname(__DIR__) . '/../partials/marquee.php'; ?>
+<?php require dirname(__DIR__) . '/partials/marquee.php'; ?>
 
 <!-- ===================== OUR STORY ===================== -->
 <section class="section relative">

@@ -29,7 +29,7 @@ $packages = $packages ?? [];
   </div>
 </section>
 
-<?php require dirname(__DIR__) . '/../partials/marquee.php'; ?>
+<?php require dirname(__DIR__) . '/partials/marquee.php'; ?>
 
 <!-- ===================== PHOTOGRAPHY SERVICES ===================== -->
       <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-red-600 text-white shadow-glow">

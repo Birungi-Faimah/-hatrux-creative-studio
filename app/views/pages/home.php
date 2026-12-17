@@ -118,7 +118,7 @@ $hasHeroVideo = is_file(BASE_PATH . '/public/assets/video/hero.mp4');
   </a>
 </section>
 
-<?php require dirname(__DIR__) . '/../partials/marquee.php'; ?>
+<?php require dirname(__DIR__) . '/partials/marquee.php'; ?>
 
 <!-- ===================== SERVICES ===================== -->
 <section id="services" class="section">

@@ -33,7 +33,7 @@ $faqs     = $faqs     ?? [];
   </div>
 </section>
 
-<?php require dirname(__DIR__) . '/../partials/marquee.php'; ?>
+<?php require dirname(__DIR__) . '/partials/marquee.php'; ?>
 
 <!-- ===================== PHOTOGRAPHY SERVICES ===================== -->
 <section class="section">
